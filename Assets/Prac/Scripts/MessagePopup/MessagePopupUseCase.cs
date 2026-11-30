@@ -1,4 +1,6 @@
 using System;
+using UnityEngine;
+using Core;
 
 namespace Prac.MessagePopup
 {
@@ -6,7 +8,10 @@ namespace Prac.MessagePopup
     {
         public static void ShowPopup(MessagePopupData data, Action onClickOne, Action onClickTwo = null)
         {
-
+            GameObject prefab = ResourceManager.Instance.Load<GameObject>("MessagePopup");
+            GameObject instance = GameObject.Instantiate(prefab);
+            MessagePopup popup = instance.GetComponent<MessagePopup>();
+            popup.Show(data, onClickOne, onClickTwo);
         }
     }
 }
